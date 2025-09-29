@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Portal de Reclamos{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-5 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h4 mb-3">Ingresa un reclamo</h2>
+        <form method="post" action="{{ url_for('main.submit_complaint') }}">
+          <div class="mb-3">
+            <label class="form-label" for="full_name">Nombre completo</label>
+            <input class="form-control" id="full_name" name="full_name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Correo electrónico</label>
+            <input class="form-control" id="email" type="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="phone_number">Teléfono</label>
+            <input class="form-control" id="phone_number" name="phone_number">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="city">Ciudad</label>
+            <input class="form-control" id="city" name="city">
+          </div>
+          <hr>
+          <div class="mb-3">
+            <label class="form-label" for="institution_name">Institución denunciada</label>
+            <input class="form-control" id="institution_name" name="institution_name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="institution_sector">Sector</label>
+            <input class="form-control" id="institution_sector" name="institution_sector" placeholder="Ej. Retail, Telecom, Salud">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="title">Título del reclamo</label>
+            <input class="form-control" id="title" name="title" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="description">Descripción</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="data_category">Tipo de dato comprometido</label>
+            <select class="form-select" id="data_category" name="data_category">
+              {% for category in data_categories %}
+                <option value="{{ category.value }}">{{ category.value|capitalize }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Enviar reclamo</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <h2 class="h4">Reclamos recientes</h2>
+    {% if complaints %}
+      <div class="list-group">
+        {% for complaint in complaints %}
+          <a class="list-group-item list-group-item-action" href="{{ url_for('main.view_complaint', complaint_id=complaint.id) }}">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="h5 mb-1">{{ complaint.title }}</h3>
+              <span class="badge {{ complaint.status|status_badge }}">{{ complaint.status.value|capitalize }}</span>
+            </div>
+            <p class="mb-1 text-muted">{{ complaint.institution.name }} • {{ complaint.created_at.strftime('%d-%m-%Y') }}</p>
+            <p class="mb-0">{{ complaint.description|truncate(160, True) }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">Aún no hay reclamos registrados.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
