@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Reclamo #{{ complaint.id }} - Portal de Reclamos{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h1 class="h4">{{ complaint.title }}</h1>
+        <p class="text-muted mb-3">
+          Presentado por {{ complaint.person.full_name }} el {{ complaint.created_at.strftime('%d-%m-%Y') }}<br>
+          Institución denunciada: <strong>{{ complaint.institution.name }}</strong> ({{ complaint.institution.sector or 'Sector no especificado' }})
+        </p>
+        <span class="badge {{ complaint.status|status_badge }}">Estado: {{ complaint.status.value|capitalize }}</span>
+        <h2 class="h5 mt-4">Descripción</h2>
+        <p>{{ complaint.description }}</p>
+        <p class="mb-0"><strong>Tipo de dato comprometido:</strong> {{ complaint.data_category.value|capitalize }}</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Seguimientos</h2>
+        {% if complaint.follow_ups %}
+          <ul class="list-group list-group-flush mb-3">
+            {% for follow_up in complaint.follow_ups|sort(attribute='created_at', reverse=true) %}
+              <li class="list-group-item">
+                <p class="mb-1">{{ follow_up.note }}</p>
+                <small class="text-muted">{{ follow_up.author or 'Anónimo' }} • {{ follow_up.created_at.strftime('%d-%m-%Y %H:%M') }}</small>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">Aún no hay seguimientos registrados.</p>
+        {% endif %}
+        <form method="post" action="{{ url_for('main.add_complaint_follow_up', complaint_id=complaint.id) }}">
+          <div class="mb-3">
+            <label class="form-label" for="note">Nuevo seguimiento</label>
+            <textarea class="form-control" id="note" name="note" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="author">Autor</label>
+            <input class="form-control" id="author" name="author" placeholder="Opcional">
+          </div>
+          <button class="btn btn-outline-primary" type="submit">Agregar seguimiento</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Datos de contacto</h2>
+        <p class="mb-1"><strong>Email:</strong> {{ complaint.person.email }}</p>
+        {% if complaint.person.phone_number %}
+          <p class="mb-1"><strong>Teléfono:</strong> {{ complaint.person.phone_number }}</p>
+        {% endif %}
+        {% if complaint.person.city %}
+          <p class="mb-0"><strong>Ciudad:</strong> {{ complaint.person.city }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h2 class="h5">Sobre la institución</h2>
+        {% if complaint.institution.description %}
+          <p>{{ complaint.institution.description }}</p>
+        {% else %}
+          <p class="text-muted">Sin descripción disponible.</p>
+        {% endif %}
+        {% if complaint.institution.website %}
+          <p class="mb-0"><a href="{{ complaint.institution.website }}" target="_blank" rel="noopener">Sitio web</a></p>
+        {% endif %}
+        {% if complaint.institution.contact_email %}
+          <p class="mb-0">Contacto: {{ complaint.institution.contact_email }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
