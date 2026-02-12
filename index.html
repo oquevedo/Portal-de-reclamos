@@ -7,12 +7,10 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-    <main class="app-shell">
-      <section id="login-section" class="card glass">
+    <main class="container">
+      <section id="login-section" class="card">
         <h1>Sudoku simple</h1>
-        <p class="subtitle">Inicia sesión y relájate con un mini Sudoku.</p>
+        <p class="subtitle">Inicia sesión para jugar.</p>
         <form id="login-form" novalidate>
           <label for="username">Usuario</label>
           <input id="username" name="username" type="text" placeholder="admin" required />
@@ -25,11 +23,11 @@
         </form>
       </section>
 
-      <section id="game-section" class="card glass hidden">
+      <section id="game-section" class="card hidden">
         <header class="game-header">
           <div>
             <h2>Sudoku 4x4</h2>
-            <p class="subtitle">Completa filas, columnas y bloques 2x2 con números del 1 al 4.</p>
+            <p class="subtitle">Completa cada fila, columna y bloque 2x2 con números del 1 al 4.</p>
           </div>
           <button id="logout-btn" class="secondary" type="button">Cerrar sesión</button>
         </header>

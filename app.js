@@ -26,70 +26,10 @@ const sudokuGrid = document.getElementById("sudoku-grid");
 const checkBtn = document.getElementById("check-btn");
 const resetBtn = document.getElementById("reset-btn");
 const logoutBtn = document.getElementById("logout-btn");
-const confettiCanvas = document.getElementById("confetti-canvas");
-const confettiCtx = confettiCanvas.getContext("2d");
-
-let confettiParticles = [];
-let confettiAnimationId;
 
 function setMessage(target, text, type = "") {
   target.textContent = text;
   target.className = `message ${type}`.trim();
-}
-
-function resizeCanvas() {
-  confettiCanvas.width = window.innerWidth;
-  confettiCanvas.height = window.innerHeight;
-}
-
-function createConfettiBurst() {
-  const colors = ["#ff6b6b", "#ffd93d", "#6bffb0", "#6bc5ff", "#c98bff"];
-  confettiParticles = Array.from({ length: 180 }, () => ({
-    x: Math.random() * confettiCanvas.width,
-    y: -20 - Math.random() * confettiCanvas.height * 0.35,
-    size: 4 + Math.random() * 8,
-    speedY: 2 + Math.random() * 4,
-    speedX: -2 + Math.random() * 4,
-    rotation: Math.random() * Math.PI * 2,
-    spin: -0.16 + Math.random() * 0.32,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    life: 60 + Math.random() * 80,
-  }));
-}
-
-function drawConfetti() {
-  confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-
-  confettiParticles.forEach((particle) => {
-    confettiCtx.save();
-    confettiCtx.translate(particle.x, particle.y);
-    confettiCtx.rotate(particle.rotation);
-    confettiCtx.fillStyle = particle.color;
-    confettiCtx.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 0.6);
-    confettiCtx.restore();
-
-    particle.y += particle.speedY;
-    particle.x += particle.speedX;
-    particle.rotation += particle.spin;
-    particle.life -= 1;
-  });
-
-  confettiParticles = confettiParticles.filter(
-    (particle) => particle.life > 0 && particle.y < confettiCanvas.height + 20,
-  );
-
-  if (confettiParticles.length > 0) {
-    confettiAnimationId = requestAnimationFrame(drawConfetti);
-  } else {
-    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-    cancelAnimationFrame(confettiAnimationId);
-  }
-}
-
-function launchConfetti() {
-  cancelAnimationFrame(confettiAnimationId);
-  createConfettiBurst();
-  drawConfetti();
 }
 
 function showGame() {
@@ -178,8 +118,7 @@ function validateBoard() {
     return;
   }
 
-  setMessage(gameMessage, "¡Perfecto! Resolviste el Sudoku 🎉", "ok");
-  launchConfetti();
+  setMessage(gameMessage, "¡Perfecto! Resolviste el Sudoku.", "ok");
 }
 
 loginForm.addEventListener("submit", (event) => {
@@ -199,7 +138,5 @@ loginForm.addEventListener("submit", (event) => {
 checkBtn.addEventListener("click", validateBoard);
 resetBtn.addEventListener("click", renderGrid);
 logoutBtn.addEventListener("click", showLogin);
-window.addEventListener("resize", resizeCanvas);
 
-resizeCanvas();
 showLogin();

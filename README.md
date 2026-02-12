@@ -8,8 +8,6 @@ Este repositorio ahora contiene una demo web simple de **Sudoku 4x4 con login**.
 - Sudoku 4x4 fácil para empezar rápido.
 - Botón para verificar si la solución es correcta.
 - Reinicio del tablero y cierre de sesión.
-- Interfaz visual moderna y responsiva para desktop/móvil.
-- Animación de confeti al resolver el Sudoku correctamente.
 
 > Credenciales demo: `admin` / `1234`
 
