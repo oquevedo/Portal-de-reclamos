@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  --bg: #f3f5fb;
+  --card: #fff;
+  --border: #cdd6eb;
+  --primary: #3858e9;
+  --primary-hover: #2d45b8;
+  --secondary: #e8ecf9;
+  --text: #1d2340;
+  --ok: #1f8a3c;
+  --error: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, #edf2ff, #fefcff);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.container {
+  width: min(92vw, 520px);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 8px 30px rgba(57, 66, 99, 0.12);
+}
+
+h1,
+h2 {
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #4b5a88;
+  font-size: 0.95rem;
+}
+
+form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+  font-size: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button.secondary {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background: #dce3fa;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.grid {
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid #b8c3e7;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.cell.prefilled {
+  background: #eef2ff;
+  border-color: #8799da;
+  font-weight: 700;
+}
+
+.cell.invalid {
+  border-color: var(--error);
+  background: #ffe8ea;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.message {
+  min-height: 1.25rem;
+  margin: 0.7rem 0 0;
+  font-weight: 700;
+}
+
+.message.ok {
+  color: var(--ok);
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.hidden {
+  display: none;
+}
