@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku Simple</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+      <section id="login-section" class="card glass">
+        <h1>Sudoku simple</h1>
+        <p class="subtitle">Inicia sesión y relájate con un mini Sudoku.</p>
+        <form id="login-form" novalidate>
+          <label for="username">Usuario</label>
+          <input id="username" name="username" type="text" placeholder="admin" required />
+
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" placeholder="1234" required />
+
+          <button type="submit">Entrar</button>
+          <p id="login-message" class="message"></p>
+        </form>
+      </section>
+
+      <section id="game-section" class="card glass hidden">
+        <header class="game-header">
+          <div>
+            <h2>Sudoku 4x4</h2>
+            <p class="subtitle">Completa filas, columnas y bloques 2x2 con números del 1 al 4.</p>
+          </div>
+          <button id="logout-btn" class="secondary" type="button">Cerrar sesión</button>
+        </header>
+
+        <div id="sudoku-grid" class="grid" aria-label="tablero sudoku"></div>
+
+        <div class="actions">
+          <button id="check-btn" type="button">Verificar</button>
+          <button id="reset-btn" class="secondary" type="button">Reiniciar</button>
+        </div>
+        <p id="game-message" class="message"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
